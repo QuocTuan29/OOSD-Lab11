@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title=#{${title}})}">
+    <head></head>
+    <body>
+        <section id="content">
+            <h2 class="page-title" th:text="#{${title}}">Danh mục</h2>
+
+            <div class="bs-cards" th:if="${!#lists.isEmpty(catalog)}">
+                <div class="bs-card" th:each="book : ${catalog}">
+                    <a th:href="@{/book/{id}(id=${book.id})}" class="bs-card-img">
+                        <img th:src="@{/resources/img/cover/{image}.jpg(image=${book.image})}"
+                             th:alt="${book.name}"
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'placeholder-icon\'>📚</span>';"/>
+                    </a>
+                    <div class="bs-card-body">
+                        <a class="bs-card-title" th:href="@{/book/{id}(id=${book.id})}" th:text="${book.name}">Clean Code</a>
+                        <div class="bs-card-author" th:text="${book.author}">Robert C. Martin</div>
+                        <div class="bs-card-meta">
+                            <span class="bs-card-price" th:text="${{book.price}}">29.99 €</span>
+                            <span class="bs-card-genre" th:text="${book.genre}">Software</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(catalog)}">
+                <p>Không có sách trong danh mục này.</p>
+            </div>
+        </section>
+    </body>
+</html>

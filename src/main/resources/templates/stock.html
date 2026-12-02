@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title=#{stock.title})}">
+    <head></head>
+    <body>
+        <section id="content">
+            <h2 class="page-title" th:text="#{stock.title}">Kho hàng</h2>
+            <table class="ui celled table">
+                <thead>
+                    <tr>
+                        <th th:text="#{cart.movieTitle}">Sách</th>
+                        <th th:text="#{cart.count}">Số lượng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${stock}">
+                        <td th:text="${item.product.name}">Clean Code</td>
+                        <td th:text="${{item.quantity}}">10</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </body>
+</html>

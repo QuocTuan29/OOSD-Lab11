@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(~{:: #content})}">
+    <head></head>
+    <body>
+        <section id="content">
+            <div class="bs-form-card">
+                <h2 th:text="#{login.login}">Đăng nhập</h2>
+                <form class="ui form" role="form" th:action="@{/login}" method="post">
+                    <div class="field">
+                        <label th:text="#{login.username}" for="username">Tên đăng nhập</label>
+                        <input type="text" id="username" name="username" autofocus="autofocus" placeholder="boss / hans"/>
+                    </div>
+                    <div class="field">
+                        <label th:text="#{login.password}" for="password">Mật khẩu</label>
+                        <input type="password" id="password" name="password" placeholder="123"/>
+                    </div>
+                    <button type="submit" class="ui primary button fluid" th:text="#{login.login}">Đăng nhập</button>
+                </form>
+                <p style="text-align:center;margin-top:1.2rem;font-size:0.9rem;color:#7f8c8d;">
+                    Chưa có tài khoản? <a th:href="@{/register}">Đăng ký ngay</a>
+                </p>
+            </div>
+        </section>
+    </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title=#{cart.title})}">
+    <head></head>
+    <body>
+        <section id="content">
+            <h2 class="page-title" th:text="#{cart.title}">Giỏ hàng</h2>
+
+            <div th:unless="${cart.empty}">
+                <table class="ui celled table">
+                    <thead>
+                        <tr>
+                            <th th:text="#{cart.movieTitle}">Sách</th>
+                            <th th:text="#{cart.count}">Số lượng</th>
+                            <th th:text="#{cart.price}">Giá</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${cart}">
+                            <td th:text="${item.productName}">Clean Code</td>
+                            <td th:text="${item.quantity}">1</td>
+                            <td th:text="${{item.price}}">29.99 €</td>
+                            <td>
+                                <form method="post" th:action="@{/cart/remove}" style="margin:0;">
+                                    <input type="hidden" name="id" th:value="${item.id}"/>
+                                    <button type="submit" class="ui mini red button">Xóa</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="2" th:text="#{cart.total}">Tổng cộng</th>
+                            <th colspan="2" th:text="${{cart.price}}">0 €</th>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <div style="margin-top:1.25rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+                    <form sec:authorize="isAuthenticated()" method="post" th:action="@{/checkout}">
+                        <button type="submit" class="ui labeled icon button">
+                            <i class="check icon"></i>
+                            <span th:text="#{cart.buy}">Thanh toán</span>
+                        </button>
+                    </form>
+                    <a class="bs-btn bs-btn-outline" th:href="@{/hardcovers}">Tiếp tục mua sắm</a>
+                </div>
+            </div>
+
+            <div class="empty-state" th:if="${cart.empty}">
+                <p th:text="#{cart.empty}">Giỏ hàng của bạn đang trống.</p>
+                <a class="bs-btn bs-btn-primary" style="margin-top:1rem;" th:href="@{/hardcovers}">Xem sách</a>
+            </div>
+        </section>
+    </body>
+</html>

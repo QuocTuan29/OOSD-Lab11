@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(~{:: #content})}">
+    <head></head>
+    <body>
+        <section id="content">
+            <div class="bs-hero">
+                <h2 th:text="#{home.welcome}">Chào mừng đến với BookStore!</h2>
+                <p sec:authorize="isAuthenticated()" th:text="${'Xin chào, ' + #authentication?.name + '! Sẵn sàng tìm cuốn sách tiếp theo?'}">Xin chào</p>
+                <p sec:authorize="!isAuthenticated()">Khám phá bộ sưu tập sách bìa cứng và bìa mềm. Đăng nhập để bắt đầu mua sắm.</p>
+                <div class="bs-hero-actions">
+                    <a class="bs-btn bs-btn-primary" th:href="@{/hardcovers}">📖 Sách bìa cứng</a>
+                    <a class="bs-btn bs-btn-outline" th:href="@{/paperbacks}">📕 Sách bìa mềm</a>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

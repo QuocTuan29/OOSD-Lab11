@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title=${book.name})}">
+    <head></head>
+    <body>
+        <section id="content">
+            <div class="bs-detail">
+                <div class="bs-detail-cover">
+                    <img th:src="@{/resources/img/cover/{name}.jpg(name=${book.image})}"
+                         th:alt="${book.name}"
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:4rem;opacity:0.35\'>📚</span>';"/>
+                </div>
+                <div class="bs-detail-info">
+                    <h2 th:text="${book.name}">Clean Code</h2>
+                    <div class="bs-detail-meta">
+                        <span th:text="${book.author}">Robert C. Martin</span>
+                        <span>·</span>
+                        <span th:text="${book.genre}">Software Engineering</span>
+                        <span>·</span>
+                        <strong th:text="${{book.price}}">29.99 €</strong>
+                    </div>
+                    <div class="bs-stock" th:text="'Còn hàng: ' + ${quantity}">Còn hàng: 10</div>
+
+                    <form class="ui form" method="post" th:action="@{/cart}" th:if="${orderable}">
+                        <input type="hidden" name="pid" th:value="${book.id}"/>
+                        <div class="field">
+                            <label for="number" th:text="#{detail.number}">Số lượng</label>
+                            <input id="number" type="number" name="number" min="1" max="5" step="1" value="1"/>
+                        </div>
+                        <button type="submit" class="ui labeled icon button">
+                            <i class="cart plus icon"></i>
+                            <span th:text="#{detail.addToBasket}">Thêm vào giỏ hàng</span>
+                        </button>
+                    </form>
+                    <p th:unless="${orderable}" style="color:#e74c3c;font-weight:600;">Hiện đang hết hàng.</p>
+                </div>
+            </div>
+
+            <div class="bs-comments">
+                <h3 th:text="#{detail.comment.comments}">Đánh giá của khách hàng</h3>
+
+                <div class="bs-comment" th:each="comment : ${book.comments}">
+                    <div class="bs-comment-rating">
+                        <span th:text="${comment.rating}">5</span> ★
+                    </div>
+                    <div class="bs-comment-text" th:text="${comment.text}">Sách hay!</div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(book.comments)}" style="color:#7f8c8d;margin:1rem 0;">
+                    Chưa có đánh giá nào. Hãy là người đầu tiên!
+                </div>
+
+                <form class="ui reply form" style="margin-top:1.5rem;"
+                      th:object="${commentAndRating}"
+                      th:action="@{/book/{id}/comments(id=${book.id})}"
+                      method="post">
+                    <p class="ui negative message" th:if="${#fields.hasErrors('*')}">
+                        Vui lòng kiểm tra lại thông tin.
+                    </p>
+                    <div class="field" th:classappend="${#fields.hasErrors('comment')} ? 'error' : ''">
+                        <label th:text="#{detail.comment.addComment}" for="comment">Viết đánh giá</label>
+                        <textarea id="comment" name="comment" th:field="*{comment}" rows="3" required></textarea>
+                    </div>
+                    <div class="field" th:classappend="${#fields.hasErrors('rating')} ? 'error' : ''">
+                        <label th:text="#{detail.comment.rating}" for="rating">Điểm (1–5)</label>
+                        <input id="rating" name="rating" type="number" th:field="*{rating}" value="5" min="1" max="5" required style="max-width:80px;"/>
+                    </div>
+                    <button type="submit" class="ui labeled icon button">
+                        <i class="edit icon"></i>
+                        <span th:text="#{detail.comment.submit}">Gửi</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </body>
+</html>
